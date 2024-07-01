@@ -37,25 +37,29 @@ class ViewController: UIViewController {
 
     NotificationCenter.default.addObserver(self, selector: #selector(ViewController.keyboardWillHide(_:)), name: UIResponder.keyboardWillHideNotification, object: nil)
 
-    self.growingTextView.layer.cornerRadius = 4
-    self.growingTextView.backgroundColor = UIColor(white: 0.9, alpha: 1)
-    self.growingTextView.placeholderAttributedText = NSAttributedString(
+    growingTextView.layer.cornerRadius = 4
+    growingTextView.backgroundColor = UIColor(white: 0.9, alpha: 1)
+    growingTextView.placeholderAttributedText = NSAttributedString(
       string: "Placeholder text Placeholder text Placeholder text",
       attributes: [
-        .font: self.growingTextView.textView.font!,
+        .font: growingTextView.textView.font!,
         .foregroundColor: UIColor.gray
       ]
     )
+    growingTextView.textView.typingAttributes = [
+      .font: UIFont.boldSystemFont(ofSize: 12.0),
+      .foregroundColor: UIColor.red
+    ]
   }
 
   override func didReceiveMemoryWarning() {
     super.didReceiveMemoryWarning()
     // Dispose of any resources that can be recreated.
   }
+
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     self.view.endEditing(true)
   }
-
 
   @IBAction func handleSendButton(_ sender: AnyObject) {
     self.growingTextView.textView.text = ""
@@ -83,4 +87,3 @@ class ViewController: UIViewController {
     }
   }
 }
-

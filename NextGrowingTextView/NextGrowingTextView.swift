@@ -276,7 +276,7 @@ open class NextGrowingTextView: UIScrollView {
 
   private func simulateHeight(_ line: Int) -> CGFloat {
 
-    let saveText = _textView.text
+    let saveText = _textView.attributedText
     var newText = "-"
 
     _textView.isHidden = true
@@ -289,7 +289,7 @@ open class NextGrowingTextView: UIScrollView {
 
     let height = measureTextViewSize().height
 
-    _textView.text = saveText
+    _textView.attributedText = saveText
     _textView.isHidden = false
 
     return height
