@@ -36,7 +36,7 @@ internal class NextGrowingInternalTextView: UITextView {
   var didChange: () -> Void = {}
   var didUpdateHeightDependencies: () -> Void = {}
   
-  private lazy var placeholderDisplayLabel = UILabel()
+  lazy var placeholderDisplayLabel = UILabel()
 
   override init(frame: CGRect, textContainer: NSTextContainer?) {
     super.init(frame: frame, textContainer: textContainer)

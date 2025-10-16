@@ -40,6 +40,10 @@ open class NextGrowingTextView: UIScrollView {
     return _textView
   }
 
+  open var placeholderLabel: UILabel {
+    return _textView.placeholderDisplayLabel
+  }
+
   open var minNumberOfLines: Int {
     get {
       return _minNumberOfLines
