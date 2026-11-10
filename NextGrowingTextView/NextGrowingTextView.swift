@@ -182,6 +182,9 @@ open class NextGrowingTextView: UIScrollView {
 
     NotificationCenter.default.addObserver(self, selector: #selector(willShowMenu(_:)), name: UIMenuController.willShowMenuNotification, object: nil)
     _textView.textContainerInset = .init(top: 4, left: 0, bottom: 4, right: 0)
+    // Font leading is added below each line, which pushes text above the caret's
+    // center and makes typed lines taller than the placeholder label's lines.
+    _textView.layoutManager.usesFontLeading = false
     _textView.isScrollEnabled = false
     _textView.font = UIFont.systemFont(ofSize: 16)
     _textView.backgroundColor = UIColor.clear
